@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/go-git/go-git/v5 v5.19.3
-	github.com/pjbgf/sha1cd v0.7.0
+	github.com/pjbgf/sha1cd v0.8.0
 )
 
 require (
