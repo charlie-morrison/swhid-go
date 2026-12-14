@@ -148,7 +148,7 @@ func Parse(swhidString string) (*Identifier, error) {
 	if swhidString == "" {
 		return nil, ErrEmptySWHID
 	}
-	if strings.IndexFunc(swhidString, unicode.IsSpace) >= 0 {
+	if hasUnicodeSpace(swhidString) {
 		return nil, fmt.Errorf("%w: whitespace is not allowed", ErrInvalidFormat)
 	}
 
@@ -203,6 +203,24 @@ func Parse(swhidString string) (*Identifier, error) {
 	}
 
 	return newIdentifier(objectType, objectHash, qualifiers, false)
+}
+
+// asciiSpace marks the ASCII bytes for which unicode.IsSpace is true.
+var asciiSpace = [utf8.RuneSelf]bool{'\t': true, '\n': true, '\v': true, '\f': true, '\r': true, ' ': true}
+
+// hasUnicodeSpace scans ASCII bytes directly; non-ASCII input may encode
+// Unicode spaces, so the remainder falls back to a full rune scan.
+func hasUnicodeSpace(s string) bool {
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c >= utf8.RuneSelf {
+			return strings.IndexFunc(s[i:], unicode.IsSpace) >= 0
+		}
+		if asciiSpace[c] {
+			return true
+		}
+	}
+	return false
 }
 
 func parseCoreIdentifier(value string) (ObjectType, string, error) {
