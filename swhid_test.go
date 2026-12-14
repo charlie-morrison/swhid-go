@@ -369,6 +369,8 @@ func TestParseRejectsInvalidQualifiers(t *testing.T) {
 		testContentCore + ";anchor=" + testContentCore + ";path=/file",
 		testContentCore + ";path=relative",
 		testContentCore + ";path=/contains space",
+		testContentCore + ";path=/a b",
+		testContentCore + ";path=/é x",
 		testContentCore + ";unknown=line%0Abreak",
 	}
 
