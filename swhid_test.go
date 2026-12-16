@@ -77,6 +77,15 @@ func TestParse(t *testing.T) {
 			},
 		},
 		{
+			name:     "path with escaped semicolon and literal plus",
+			input:    testContentCore + ";path=/a+b%3Bc",
+			wantType: ObjectTypeContent,
+			wantHash: testContentHash,
+			wantQuals: map[string]string{
+				qualifierPath: "/a+b;c",
+			},
+		},
+		{
 			name:    "empty string",
 			input:   "",
 			wantErr: true,
@@ -275,6 +284,7 @@ func TestRoundTrip(t *testing.T) {
 		testRevisionCore,
 		"swh:1:rel:22ece559cc7cc2364edc5e5593d63ae8bd229f9f",
 		testSnapshotCore,
+		testContentCore + ";path=/a+b%3Bc",
 	}
 
 	for _, swhidStr := range tests {
@@ -372,6 +382,7 @@ func TestParseRejectsInvalidQualifiers(t *testing.T) {
 		testContentCore + ";path=/a b",
 		testContentCore + ";path=/é x",
 		testContentCore + ";unknown=line%0Abreak",
+		testContentCore + ";origin=" + testOriginURL + ";origin=https://other.example",
 	}
 
 	for _, input := range tests {
